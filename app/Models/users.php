@@ -3,8 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class users extends Model
+class users extends Model implements JWTSubject
 {
     // Table name
     protected $table = 'users';
@@ -24,6 +25,19 @@ class users extends Model
         'email',
         'phoneNb',
         'password',
-        'reoleId',
+        'role_id',
     ];
+      public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
+      public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
 }

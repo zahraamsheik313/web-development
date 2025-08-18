@@ -6,6 +6,7 @@ use App\Models\users;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
+
 class UserController extends Controller
 {
     // Get all users
@@ -23,7 +24,7 @@ class UserController extends Controller
             'email'     => 'required|email|unique:users,email',
             'phoneNb'   => 'required|string|max:20',
             'password'  => 'required|string|min:6',
-            'reoleId'   => 'required|integer',
+            'role_id'   => 'required|integer|exists:roles,id',
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
@@ -48,7 +49,7 @@ class UserController extends Controller
             'email'     => 'sometimes|required|email|unique:users,email,' . $user->id,
             'phoneNb'   => 'sometimes|required|string|max:20',
             'password'  => 'sometimes|required|string|min:6',
-            'reoleId'   => 'sometimes|required|integer',
+            'role_id'   => 'sometimes|required|integer',
         ]);
 
         if ($request->has('password')) {

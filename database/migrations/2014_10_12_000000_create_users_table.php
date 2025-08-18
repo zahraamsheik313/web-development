@@ -18,9 +18,12 @@ return new class extends Migration
         $table->string('email')->unique();
         $table->string('phoneNb');
         $table->string('password');
-        $table->unsignedBigInteger('reoleId');
+       $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
+      
         $table->timestamps();
         });
+        
+
     }
 
     /**

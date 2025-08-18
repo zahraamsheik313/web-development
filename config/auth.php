@@ -39,7 +39,13 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            
         ],
+         'api' => [
+        'driver' => 'jwt', // if you’re using tymon/jwt-auth
+        'provider' => 'users',
+        
+    ],
     ],
 
     /*
